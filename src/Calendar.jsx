@@ -32,12 +32,19 @@ const Calendar = () => {
 
   const fetchMonthData = async () => {
     const daysInMonth = getDaysInMonth(currentMonth, year);
+    const firstDayOfMonth = new Date(year, currentMonth, 1);
+    const startingDayOfWeek = firstDayOfMonth.getDay(); // 0 for Sunday, 1 for Monday, etc.
+
     const monthDays = Array.from({ length: daysInMonth }, (_, i) => ({
       date: i + 1,
       dayString: `${(currentMonth + 1).toString().padStart(2, '0')}-${(i + 1).toString().padStart(2, '0')}`,
       color: "bg-yellow-50 text-gray-700 border border-gray-300", // Default styling
       hasGym: false,
     }));
+
+    // Add empty placeholders for the days before the first day of the month
+    const prefixPlaceholders = Array(startingDayOfWeek).fill(null);
+    const calendarDays = [...prefixPlaceholders, ...monthDays];
 
     let totalExpense = 0;
     let totalIncome = 0;
@@ -56,15 +63,15 @@ const Calendar = () => {
           parseInt(docYear) === year &&
           parseInt(docMonth) === currentMonth + 1
         ) {
-          const dayIndex = parseInt(docDay) - 1;
-          if (dayIndex >= 0 && dayIndex < daysInMonth) {
-            monthDays[dayIndex] = {
-              ...monthDays[dayIndex],
+          const dayIndex = parseInt(docDay) - 1 + startingDayOfWeek; // Adjust index for placeholders
+          if (dayIndex >= startingDayOfWeek && dayIndex < calendarDays.length) {
+            calendarDays[dayIndex] = {
+              ...calendarDays[dayIndex],
               color: dayData.productivity === 'bg-red-400' ? 'bg-red-400 text-white' :
-                     dayData.productivity === 'bg-slate-300' ? 'bg-slate-50 text-gray-700' :
+                     dayData.productivity === 'bg-slate-300' ? 'bg-[#c3c1b12d] text-gray-700' :
                      dayData.productivity === 'bg-green-300' ? 'bg-green-300 text-white' :
                      dayData.productivity === 'bg-green-500' ? 'bg-green-500 text-white' :
-                     "bg-yellow-50 text-gray-700 border border-gray-300",
+                     "bg-yellow-50 text-gray-700",
               hasGym: dayData.gym || false,
             };
             totalExpense += dayData.expense || 0;
@@ -76,7 +83,7 @@ const Calendar = () => {
       console.error("Error fetching calendar data:", error);
     }
 
-    setDays(monthDays);
+    setDays(calendarDays);
     setTotalExpense(totalExpense);
     setTotalIncome(totalIncome);
   };
@@ -120,14 +127,20 @@ const Calendar = () => {
             {day}
           </div>
         ))}
-        {days.map((day) => (
-          <Link key={day.date} to={`/day/${day.dayString}`}>
-            <div
-              className={`flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-md  ${day.color} text-sm sm:text-base md:text-lg font-medium hover:shadow-md transition-shadow duration-150 ${day.hasGym ? 'border-2 border-blue-500' : ''}`}
-            >
-              {day.date}
-            </div>
-          </Link>
+        {days.map((day, index) => (
+          day ? (
+            <Link key={index} to={`/day/${day.dayString}`}>
+              <div className={`flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-lg   hover:shadow-md transition-shadow duration-150 ${day.hasGym ? 'border-2 border-blue-500' : ''}`}>
+              <div
+                className={`flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 ${day.color}  border border-gray-300 rounded-md text-sm sm:text-base md:text-lg font-medium`}
+              >
+                {day.date}
+              </div>
+              </div>
+            </Link>
+          ) : (
+            <div key={index} className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16"></div>
+          )
         ))}
       </div>
 

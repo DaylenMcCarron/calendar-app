@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 * {
-    font-family: cursive;
+  font-family: cursive;
 }
 
 body {
-    background-color: #c3c1b1;
+  background-color: #c3c1b1;
 }
