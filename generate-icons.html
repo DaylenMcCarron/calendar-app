@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate PWA Icons</title>
+</head>
+<body>
+  <h1>Right-click and "Save image as..." to public folder</h1>
+  <h2>icon-512.png</h2>
+  <canvas id="c512" width="512" height="512"></canvas>
+  <h2>icon-192.png</h2>
+  <canvas id="c192" width="192" height="192"></canvas>
+  
+  <script>
+    function draw(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const scale = size / 512;
+      
+      // Background with rounded corners
+      ctx.fillStyle = '#1A4D2E';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, 100 * scale);
+      ctx.fill();
+      
+      // "26" text
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${200 * scale}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('26', size / 2, size / 2 + 20 * scale);
+      
+      // Gold circle
+      ctx.fillStyle = '#D4A853';
+      ctx.beginPath();
+      ctx.arc(390 * scale, 120 * scale, 40 * scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    draw(document.getElementById('c512'), 512);
+    draw(document.getElementById('c192'), 192);
+  </script>
+</body>
+</html>

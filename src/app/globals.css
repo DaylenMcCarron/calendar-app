@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Christmas Theme Colors */
+  --pine: #1A4D2E;
+  --pine-light: #2D5F3F;
+  --sage: #4E7C5B;
+  --cranberry: #9B2335;
+  --cranberry-light: #B33344;
+  --gold: #D4A853;
+  --gold-light: #E0BC6A;
+  --snow: #FAFAFA;
+  --ivory: #F5F1EB;
+  --charcoal: #2D2D2D;
+  --slate: #6B7280;
+  --slate-light: #9CA3AF;
+  
+  --background: var(--snow);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-pine: var(--pine);
+  --color-pine-light: var(--pine-light);
+  --color-sage: var(--sage);
+  --color-cranberry: var(--cranberry);
+  --color-cranberry-light: var(--cranberry-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-snow: var(--snow);
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --color-slate: var(--slate);
+  --color-slate-light: var(--slate-light);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage);
+  border-radius: 3px;
+}
+
+/* Safe area for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
 }
